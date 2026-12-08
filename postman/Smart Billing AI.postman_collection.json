@@ -521,6 +521,449 @@
           "response": []
         }
       ]
+    },
+    {
+      "name": "Recovery",
+      "description": "Operações de análise e consulta de recomendações de recuperação geradas por IA.",
+      "item": [
+        {
+          "name": "Analyze Overdue Invoice",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recovery/invoices/{{invoiceId}}/analyze",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recovery",
+                "invoices",
+                "{{invoiceId}}",
+                "analyze"
+              ]
+            },
+            "description": "Analisa uma fatura vencida com o Recovery Agent e persiste a recomendação de recuperação."
+          },
+          "response": []
+        },
+        {
+          "name": "List Recovery Recommendations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recovery/recommendations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recovery",
+                "recommendations"
+              ]
+            },
+            "description": "Lista todas as recomendações de recuperação ordenadas por data de criação decrescente."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Recovery Recommendation by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recovery/recommendations/{{recommendationId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recovery",
+                "recommendations",
+                "{{recommendationId}}"
+              ]
+            },
+            "description": "Consulta uma recomendação de recuperação específica pelo seu UUID."
+          },
+          "response": []
+        },
+        {
+          "name": "List Recovery Recommendations by Invoice",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/recovery/invoices/{{invoiceId}}/recommendations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recovery",
+                "invoices",
+                "{{invoiceId}}",
+                "recommendations"
+              ]
+            },
+            "description": "Lista o histórico de recomendações de recuperação de uma fatura específica em ordem decrescente."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Payment Intelligence",
+      "description": "Operações de análise estratégica de pagamentos com IA e consulta de relatórios persistidos.",
+      "item": [
+        {
+          "name": "Analyze Payment Intelligence",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const body = pm.response.json();",
+                  "    if (body && body.id) {",
+                  "        pm.collectionVariables.set(\"reportId\", body.id);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startDate\": \"2026-11-08T00:00:00-03:00\",\n  \"endDate\": \"2026-12-08T23:59:59-03:00\",\n  \"paymentMethod\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/payment-intelligence/analyze",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "payment-intelligence",
+                "analyze"
+              ]
+            },
+            "description": "Executa a análise de inteligência de pagamentos para o período informado (ou últimos 30 dias se omitido), persiste o relatório e salva automaticamente o reportId."
+          },
+          "response": []
+        },
+        {
+          "name": "List Payment Intelligence Reports",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/payment-intelligence/reports",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "payment-intelligence",
+                "reports"
+              ]
+            },
+            "description": "Lista todos os relatórios de inteligência de pagamentos ordenados por data de criação decrescente."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Payment Intelligence Report by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/payment-intelligence/reports/{{reportId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "payment-intelligence",
+                "reports",
+                "{{reportId}}"
+              ]
+            },
+            "description": "Consulta um relatório específico de inteligência de pagamentos pelo seu UUID."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Customer Support",
+      "description": "Operações de atendimento financeiro autenticado ao cliente com o Customer Support Agent.",
+      "item": [
+        {
+          "name": "Create Support Session",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const body = pm.response.json();",
+                  "    if (body && body.accessToken) {",
+                  "        pm.collectionVariables.set(\"supportSessionToken\", body.accessToken);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-Internal-Api-Key",
+                "value": "{{internalOperatorApiKey}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": \"{{customerId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/support/sessions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "support",
+                "sessions"
+              ]
+            },
+            "description": "Inicia uma sessão autenticada de suporte para o cliente informado. Requer o cabeçalho X-Internal-Api-Key com a chave de operador interno e salva automaticamente o accessToken na variável supportSessionToken."
+          },
+          "response": []
+        },
+        {
+          "name": "Ask Customer Support Question",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{supportSessionToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"Quais faturas estão vencidas ou em aberto e qual é o meu saldo pendente?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/support/questions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "support",
+                "questions"
+              ]
+            },
+            "description": "Envia uma dúvida financeira do cliente autenticado (via Bearer token em supportSessionToken) para o Customer Support Agent."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Reconciliation",
+      "description": "Operações de conciliação financeira determinística entre faturas e pagamentos com análise explicativa por IA.",
+      "item": [
+        {
+          "name": "Run Financial Reconciliation",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const body = pm.response.json();",
+                  "    if (body && body.id) {",
+                  "        pm.collectionVariables.set(\"reconciliationReportId\", body.id);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/reconciliation/run",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reconciliation",
+                "run"
+              ]
+            },
+            "description": "Executa a conciliação financeira entre faturas e pagamentos, aciona o Reconciliation Agent, persiste o relatório e salva automaticamente o reconciliationReportId."
+          },
+          "response": []
+        },
+        {
+          "name": "List Reconciliation Reports",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/reconciliation/reports",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reconciliation",
+                "reports"
+              ]
+            },
+            "description": "Lista todos os relatórios de conciliação financeira ordenados por data de criação decrescente."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Reconciliation Report by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/reconciliation/reports/{{reconciliationReportId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reconciliation",
+                "reports",
+                "{{reconciliationReportId}}"
+              ]
+            },
+            "description": "Consulta um relatório específico de conciliação financeira pelo seu UUID."
+          },
+          "response": []
+        }
+      ]
     }
   ],
   "variable": [
@@ -542,6 +985,31 @@
     {
       "key": "paymentId",
       "value": "00000000-0000-0000-0000-000000000000",
+      "type": "string"
+    },
+    {
+      "key": "recommendationId",
+      "value": "00000000-0000-0000-0000-000000000000",
+      "type": "string"
+    },
+    {
+      "key": "reportId",
+      "value": "00000000-0000-0000-0000-000000000000",
+      "type": "string"
+    },
+    {
+      "key": "reconciliationReportId",
+      "value": "00000000-0000-0000-0000-000000000000",
+      "type": "string"
+    },
+    {
+      "key": "internalOperatorApiKey",
+      "value": "troque_pela_chave_interna_servidor_a_servidor",
+      "type": "string"
+    },
+    {
+      "key": "supportSessionToken",
+      "value": "",
       "type": "string"
     }
   ]
