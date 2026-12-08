@@ -4,6 +4,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+import com.devrenanrodrigues.smartbillingai.ai.exception.AiErrorType;
+import com.devrenanrodrigues.smartbillingai.ai.exception.AiExecutionException;
+import com.devrenanrodrigues.smartbillingai.ai.exception.AiResponseValidationException;
+import com.devrenanrodrigues.smartbillingai.support.security.UnauthorizedSupportAccessException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
@@ -138,6 +142,64 @@ class GlobalExceptionHandlerTest {
         assertThat(genericResponse.getBody()).isNotNull();
         assertThat(genericResponse.getBody().message())
                 .isEqualTo("Operação não permitida devido a conflito de integridade de dados.");
+    }
+
+    @Test
+    void shouldHandleAiExecutionExceptionByErrorType() {
+        ResponseEntity<ApiErrorResponse> timeoutResponse = handler.handleAiExecution(
+                new AiExecutionException(AiErrorType.TIMEOUT, "Tempo limite excedido."),
+                request
+        );
+        ResponseEntity<ApiErrorResponse> configResponse = handler.handleAiExecution(
+                new AiExecutionException(AiErrorType.CONFIGURATION_ERROR, "Chave não configurada."),
+                request
+        );
+        ResponseEntity<ApiErrorResponse> providerResponse = handler.handleAiExecution(
+                new AiExecutionException(AiErrorType.PROVIDER_ERROR, "Erro no provedor."),
+                request
+        );
+
+        assertThat(timeoutResponse.getStatusCode()).isEqualTo(HttpStatus.SERVICE_UNAVAILABLE);
+        assertThat(timeoutResponse.getBody()).isNotNull();
+        assertThat(timeoutResponse.getBody().status()).isEqualTo(503);
+        assertThat(timeoutResponse.getBody().message()).isEqualTo("Tempo limite excedido.");
+
+        assertThat(configResponse.getStatusCode()).isEqualTo(HttpStatus.SERVICE_UNAVAILABLE);
+        assertThat(configResponse.getBody()).isNotNull();
+        assertThat(configResponse.getBody().status()).isEqualTo(503);
+
+        assertThat(providerResponse.getStatusCode()).isEqualTo(HttpStatus.BAD_GATEWAY);
+        assertThat(providerResponse.getBody()).isNotNull();
+        assertThat(providerResponse.getBody().status()).isEqualTo(502);
+        assertThat(providerResponse.getBody().message()).isEqualTo("Erro no provedor.");
+    }
+
+    @Test
+    void shouldHandleAiResponseValidationExceptionAsBadGateway() {
+        ResponseEntity<ApiErrorResponse> response = handler.handleAiResponseValidation(
+                new AiResponseValidationException("Resposta inválida da IA."),
+                request
+        );
+
+        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.BAD_GATEWAY);
+        assertThat(response.getBody()).isNotNull();
+        assertThat(response.getBody().status()).isEqualTo(502);
+        assertThat(response.getBody().message()).isEqualTo("Resposta inválida da IA.");
+    }
+
+    @Test
+    void shouldHandleUnauthorizedSupportAccessExceptionAsUnauthorized() {
+        ResponseEntity<ApiErrorResponse> response = handler.handleUnauthorizedSupportAccess(
+                new UnauthorizedSupportAccessException("Token de sessão de suporte ausente, inválido ou expirado."),
+                request
+        );
+
+        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.UNAUTHORIZED);
+        assertThat(response.getBody()).isNotNull();
+        assertThat(response.getBody().status()).isEqualTo(401);
+        assertThat(response.getBody().message())
+                .isEqualTo("Token de sessão de suporte ausente, inválido ou expirado.");
+        assertThat(response.getBody().fieldErrors()).isEmpty();
     }
 
     @Test

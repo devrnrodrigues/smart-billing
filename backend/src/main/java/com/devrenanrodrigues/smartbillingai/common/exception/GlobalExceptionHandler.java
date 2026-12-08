@@ -1,5 +1,9 @@
 package com.devrenanrodrigues.smartbillingai.common.exception;
 
+import com.devrenanrodrigues.smartbillingai.ai.exception.AiErrorType;
+import com.devrenanrodrigues.smartbillingai.ai.exception.AiExecutionException;
+import com.devrenanrodrigues.smartbillingai.ai.exception.AiResponseValidationException;
+import com.devrenanrodrigues.smartbillingai.support.security.UnauthorizedSupportAccessException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
 import java.time.OffsetDateTime;
@@ -24,6 +28,14 @@ public class GlobalExceptionHandler {
             HttpServletRequest request
     ) {
         return buildResponse(HttpStatus.NOT_FOUND, exception.getMessage(), request.getRequestURI(), List.of());
+    }
+
+    @ExceptionHandler(UnauthorizedSupportAccessException.class)
+    public ResponseEntity<ApiErrorResponse> handleUnauthorizedSupportAccess(
+            UnauthorizedSupportAccessException exception,
+            HttpServletRequest request
+    ) {
+        return buildResponse(HttpStatus.UNAUTHORIZED, exception.getMessage(), request.getRequestURI(), List.of());
     }
 
     @ExceptionHandler(ConflictException.class)
@@ -110,6 +122,23 @@ public class GlobalExceptionHandler {
         return buildResponse(HttpStatus.CONFLICT, message, request.getRequestURI(), List.of());
     }
 
+    @ExceptionHandler(AiExecutionException.class)
+    public ResponseEntity<ApiErrorResponse> handleAiExecution(
+            AiExecutionException exception,
+            HttpServletRequest request
+    ) {
+        HttpStatus status = resolveAiExecutionStatus(exception.getErrorType());
+        return buildResponse(status, exception.getMessage(), request.getRequestURI(), List.of());
+    }
+
+    @ExceptionHandler(AiResponseValidationException.class)
+    public ResponseEntity<ApiErrorResponse> handleAiResponseValidation(
+            AiResponseValidationException exception,
+            HttpServletRequest request
+    ) {
+        return buildResponse(HttpStatus.BAD_GATEWAY, exception.getMessage(), request.getRequestURI(), List.of());
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiErrorResponse> handleUnexpectedException(
             Exception exception,
@@ -139,6 +168,13 @@ public class GlobalExceptionHandler {
             }
         }
         return "Operação não permitida devido a conflito de integridade de dados.";
+    }
+
+    private HttpStatus resolveAiExecutionStatus(AiErrorType errorType) {
+        if (errorType == AiErrorType.TIMEOUT || errorType == AiErrorType.CONFIGURATION_ERROR) {
+            return HttpStatus.SERVICE_UNAVAILABLE;
+        }
+        return HttpStatus.BAD_GATEWAY;
     }
 
     private ResponseEntity<ApiErrorResponse> buildResponse(
