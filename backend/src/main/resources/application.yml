@@ -2,8 +2,8 @@ spring:
   config:
     import: optional:file:../.env[.properties],optional:file:.env[.properties]
   datasource:
-    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:smart_billing_ai}
-    username: ${POSTGRES_USER:admin}
+    url: jdbc:postgresql://${POSTGRES_HOST}:${POSTGRES_PORT}/${POSTGRES_DB}
+    username: ${POSTGRES_USER}
     password: ${POSTGRES_PASSWORD}
   jpa:
     hibernate:
@@ -14,4 +14,22 @@ spring:
     locations: classpath:db/migration
     baseline-on-migrate: false
     validate-on-migrate: true
+
+ai:
+  gemini:
+    api-key: ${GEMINI_API_KEY}
+    base-url: ${GEMINI_BASE_URL}
+    model: ${GEMINI_MODEL}
+    connect-timeout: ${GEMINI_CONNECT_TIMEOUT_MS}ms
+    read-timeout: ${GEMINI_READ_TIMEOUT_MS}ms
+    temperature: 0.2
+    max-output-tokens: 4096
+
+support:
+  security:
+    session-secret: ${SUPPORT_SESSION_SECRET}
+    token-ttl: ${SUPPORT_SESSION_TTL_MINUTES}m
+    max-token-ttl: ${SUPPORT_SESSION_MAX_TTL_MINUTES}m
+    token-issuer: ${SUPPORT_SESSION_ISSUER}
+    internal-operator-api-key: ${INTERNAL_OPERATOR_API_KEY}
 
