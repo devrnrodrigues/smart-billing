@@ -3,6 +3,14 @@
 
 Plataforma inteligente de gestão de cobranças recorrentes, pagamentos e recuperação de inadimplência, utilizando Inteligência Artificial para automatizar processos e gerar insights financeiros.
 
+##  Contexto do Projeto
+
+Este repositório é um **protótipo de estudo independente**, desenvolvido como preparação técnica para o processo seletivo de **Estágio em Desenvolvimento com IA (AI Engineer) na Bemobi**. 
+
+A arquitetura foi inspirada nos desafios reais do modelo de negócios **B2B2C** de pagamentos recorrentes para serviços essenciais, explorando o uso de **agentes de IA (Gemini API)**, **orquestração determinística com regras de negócio**, **observabilidade** e **testes automatizados**.
+
+> *Nota: Projeto exclusivamente educacional e sem vínculo oficial com a Bemobi.*
+
 ## Sobre o projeto
 
 O Smart Billing AI é uma plataforma B2B desenvolvida para ajudar empresas a gerenciar seus clientes, faturas, pagamentos e processos de cobrança.
